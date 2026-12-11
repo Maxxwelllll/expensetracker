@@ -30,6 +30,7 @@ for message in messages:
 
     transacted_amount = sent_amount or recieved_amount or paid_amount or withdrawn_amount
          
+    
     print(kind)
     print(transacted_amount)
 
