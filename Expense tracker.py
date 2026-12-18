@@ -8,9 +8,6 @@ Transactions = {
     "Withdraw" : "withdrawn"
 }
 
-
-
-
 def extract_amount(message):
     amount_start = message.find("Ksh") + 3  # Find the starting index of the amount
     amount_end = message.find(" ", amount_start)  # Find the ending index of the amount
