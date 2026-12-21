@@ -47,8 +47,10 @@ def date(message):
     date_end = message.find(" at", date_start)  # Find the ending index of the date
     date = message[date_start:date_end]  # Extract the date
     return date
-    
 
+totals_out = 0
+totals_in = 0
+    
 for message in messages:
     kind = transaction_type(message)
     amount = extract_amount(message)
@@ -56,14 +58,35 @@ for message in messages:
     recieved_amount = amount if kind == "Received" else 0
     paid_amount = amount if kind == "Paid" else 0
     withdrawn_amount = amount if kind == "Withdraw" else 0
-
     transacted_amount = sent_amount or recieved_amount or paid_amount or withdrawn_amount
-         
-    
+
+    #Money in and money out 
+    if kind == "Sent" or kind == "Paid" or kind == "Withdraw":
+        money_out = sent_amount + paid_amount + withdrawn_amount
+        money_in = 0
+
+    elif kind == "Received":
+        money_in = recieved_amount 
+        money_out = 0
+
+    totals_out += money_out
+    totals_in += money_in
+
+    #Output
     print("Transaction Type: " + kind)
     print("Transacted Amount: " + str(transacted_amount))
     print("Recipient: " + recipient(message))
     print("Date: " + date(message))
+    print("Money Out: " + str(totals_out))
+    print("Money In: " + str(totals_in))
+            
+    
+   
+
+         
+
+
+
 
 
 
